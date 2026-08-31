@@ -1,0 +1,20 @@
+name: Test CI Setup
+'on':
+  push:
+    branches:
+      - feature/MP-05/test-ci-setup
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Set up Java 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: temurin
+      - name: Build with Maven
+        run: mvn clean install -DskipTests
+      - name: Run RestAssured tests
+        run: mvn test
